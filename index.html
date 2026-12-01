@@ -1,0 +1,104 @@
+<div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <h1>Quantum Calculator</h1>
+        <div id="status" class="status-pill">Starting Python</div>
+      </div>
+
+      <section class="tool-section">
+        <h2>Examples</h2>
+        <div class="demo-loader">
+          <select id="example-select" aria-label="Example expression"></select>
+          <button id="load-example" type="button">Load</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <h2>Operations</h2>
+        <dl class="op-legend">
+          <dt>+</dt><dd>Draper QFT adder</dd>
+          <dt>&minus;</dt><dd>adder run backwards</dd>
+          <dt>&times;</dt><dd>controlled shift-and-add</dd>
+          <dt>&divide;</dt><dd>long division on a quantum comparator</dd>
+        </dl>
+      </section>
+
+      <section class="tool-section">
+        <h2>Limits</h2>
+        <p class="muted sidebar-note">
+          Integers only. Division truncates and needs non-negative operands.
+          Circuits are capped at <span id="qubit-budget">18</span> qubits, so
+          products stay under roughly &plusmn;250.
+        </p>
+      </section>
+      <div class="sidebar-credits">
+        MIT License · ©
+        <a href="https://github.com/Itaborala" target="_blank" rel="noopener">Itaborala</a>,
+        <a href="https://github.com/Eelvex" target="_blank" rel="noopener">Eelvex</a>,
+        <a href="https://github.com/iosifinaangelidi" target="_blank" rel="noopener">IosifinaAngelidi</a>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="panel calculator-panel">
+        <div class="panel-header">
+          <h2>Calculator</h2>
+          <span id="calc-caption" class="muted">QFT arithmetic on Qiskit</span>
+        </div>
+
+        <div class="calc-display">
+          <div id="expression" class="calc-expression">0</div>
+          <div id="result" class="calc-result"></div>
+          <div id="calc-meta" class="calc-meta"></div>
+        </div>
+
+        <div id="keypad" class="keypad" aria-label="Calculator keypad">
+          <button type="button" class="calc-function" data-action="clear">C</button>
+          <button type="button" class="calc-function" data-insert="(">(</button>
+          <button type="button" class="calc-function" data-insert=")">)</button>
+          <button type="button" class="calc-operator" data-insert="/">&divide;</button>
+
+          <button type="button" data-insert="7">7</button>
+          <button type="button" data-insert="8">8</button>
+          <button type="button" data-insert="9">9</button>
+          <button type="button" class="calc-operator" data-insert="*">&times;</button>
+
+          <button type="button" data-insert="4">4</button>
+          <button type="button" data-insert="5">5</button>
+          <button type="button" data-insert="6">6</button>
+          <button type="button" class="calc-operator" data-insert="-">&minus;</button>
+
+          <button type="button" data-insert="1">1</button>
+          <button type="button" data-insert="2">2</button>
+          <button type="button" data-insert="3">3</button>
+          <button type="button" class="calc-operator" data-insert="+">+</button>
+
+          <button type="button" class="calc-function" data-action="backspace">&#9003;</button>
+          <button type="button" data-insert="0">0</button>
+          <button type="button" class="calc-equals" data-action="equals">=</button>
+        </div>
+      </section>
+
+      <section class="panel trace-panel">
+        <div class="panel-header">
+          <h2>Quantum circuits</h2>
+          <span id="trace-summary" class="muted">no circuits run yet</span>
+        </div>
+        <div class="trace-wrap">
+          <table class="trace-table">
+            <thead>
+              <tr>
+                <th>op</th><th>operands</th><th>result</th>
+                <th>qubits</th><th>depth</th><th>gates</th><th>circuit</th>
+              </tr>
+            </thead>
+            <tbody id="trace-body"></tbody>
+          </table>
+        </div>
+        <p class="muted trace-note">
+          Each row is a circuit that really ran. Python's own operators are used
+          only for parsing and register sizing, never to produce a result.
+        </p>
+      </section>
+    </main>
+  </div>
